@@ -1,6 +1,6 @@
-import Example from "../models/Example.js";
+const Example = require("../models/Example");
 
-export const getExamples = async (_req, res, next) => {
+const getExamples = async (req, res, next) => {
   try {
     const examples = await Example.find();
     res.json(examples);
@@ -9,7 +9,7 @@ export const getExamples = async (_req, res, next) => {
   }
 };
 
-export const createExample = async (req, res, next) => {
+const createExample = async (req, res, next) => {
   try {
     const example = await Example.create(req.body);
     res.status(201).json(example);
@@ -17,3 +17,5 @@ export const createExample = async (req, res, next) => {
     next(error);
   }
 };
+
+module.exports = { getExamples, createExample };

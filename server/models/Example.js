@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
 
 const exampleSchema = new mongoose.Schema(
   {
@@ -16,4 +16,4 @@ const exampleSchema = new mongoose.Schema(
 
 const Example = mongoose.model("Example", exampleSchema);
 
-export default Example;
+module.exports = Example;

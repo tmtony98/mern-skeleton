@@ -1,8 +1,9 @@
-import { Router } from "express";
-import { getExamples, createExample } from "../controllers/exampleController.js";
+const express = require("express");
+const router = new express.Router();
 
-const router = Router();
+const exampleController = require("../controllers/exampleController");
 
-router.route("/").get(getExamples).post(createExample);
+router.get("/", exampleController.getExamples);
+router.post("/", exampleController.createExample);
 
-export default router;
+module.exports = router;
